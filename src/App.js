@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Header from './components/Header';
 import ParkingGrid from './components/ParkingGrid';
 
@@ -18,11 +18,21 @@ const initialSpots = [
 
 
 function App() {
+  const [spots, setSpots] = useState(initialSpots);
+
+  const handleSpotClick = (spotId) => {
+    setSpots(currentSpots =>
+      currentSpots.map(spot =>
+        spot.id === spotId ? { ...spot, isOccupied: !spot.isOccupied } : spot
+      )
+    );
+  };
+
   return (
     <div className="App">
         <Header />
               <main className="container mx-auto p-4">
-                   <ParkingGrid spots={initialSpots} />
+                <ParkingGrid spots={spots} onSpotClick={handleSpotClick} />
                 <p>Welcome to the Parking App!</p>
               </main>
       <h1>Parking App Frontend</h1>
